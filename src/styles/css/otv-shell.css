@@ -1,0 +1,126 @@
+/* ============================================================
+   OTAVICE FS - Shell (.otv-app / .otv-shell)
+   File : src/styles/css/otv-shell.css
+   ============================================================ */
+
+.otv-app {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: var(--ovs-font-sans, "Segoe UI", "Inter", system-ui, -apple-system, sans-serif);
+  font-size: 13px;
+  background: var(--ovs-surface-bg, #f5f6f8);
+  color: var(--ovs-text-main, #1f2937);
+}
+
+/* topbar tidak ikut mengecil */
+.otv-app > header,
+.otv-app > nav {
+  flex-shrink: 0;
+}
+
+.otv-shell {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.otv-sidebar {
+  width: var(--ovs-sidebar-width, 240px);
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 16px 12px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 13px;
+  background: #ffffff;
+  border-right: 1px solid var(--ovs-border-color, #e5e7eb);
+}
+
+.otv-sidebar-heading {
+  margin-bottom: 8px;
+  padding: 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ovs-text-muted, #6b7280);
+}
+
+.otv-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.otv-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.otv-nav-item:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+/* State aktif sidebar: abu-abu tipis */
+.otv-nav-item.is-active,
+.otv-nav-item.is-active:hover {
+  background: var(--ovs-active-bg, #eef1f5);
+  border-color: var(--ovs-active-border, #dde3ea);
+  color: #111827;
+  font-weight: 600;
+}
+
+/* Konten: mengisi sisa ruang */
+.otv-content {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Mobile drawer */
+@media (max-width: 991.98px) {
+  .otv-sidebar {
+    position: fixed;
+    top: var(--ovs-navbar-height, 57px);
+    left: 0;
+    bottom: 0;
+    z-index: 1045;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+  .otv-sidebar.is-open {
+    transform: none;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  }
+}
+
+.otv-sidebar-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 8px 12px;
+}
+
+.otv-sidebar-group-item {
+  border-left: 2px solid rgba(37, 99, 235, 0.28);
+  margin-left: 10px;
+  padding-left: 4px;
+}

@@ -1,0 +1,139 @@
+/* ============================================================
+   OTAVICE FS - Master Stylesheet (.ovs-*)
+   File    : src/styles/css/app.css
+   Purpose : Variabel global, root reset, layout shell dasar,
+             z-index modal dasar, dan tab panel (.ovs-tabs).
+             Aturan .otv-shellbar & .otv-sidebar dikelola di
+             otv-shell.css agar tidak duplikat.
+   ============================================================ */
+
+:root {
+  --ovs-font-sans: "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --ovs-sidebar-width: 240px;
+  --ovs-navbar-height: 57px;
+  --ovs-surface-bg: #f5f6f8;
+  --ovs-surface-card: #ffffff;
+  --ovs-border-color: #e5e7eb;
+  --ovs-accent: #0d6efd;
+  --ovs-accent-hover: #0b5ed7;
+  --ovs-active-bg: #eef1f5;        /* abu-abu tipis untuk item aktif sidebar */
+  --ovs-active-border: #dde3ea;
+  --ovs-text-main: #1f2937;
+  --ovs-text-muted: #6b7280;
+  --ovs-card-radius: 8px;
+}
+
+/* ============================================================
+   Root Reset (menghilangkan sisa template Vite yang membatasi
+   lebar: #root width/margin/border dan body display:flex)
+   ============================================================ */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--ovs-font-sans);
+  font-size: 13px;
+  color: var(--ovs-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: block !important;
+  place-items: normal !important;
+  min-width: 0 !important;
+  background-color: var(--ovs-surface-bg);
+}
+
+#root {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  border: 0 !important;
+  border-inline: 0 !important;
+  font-family: inherit;
+}
+
+/* ============================================================
+   Layout Shell (.ovs-shell)
+   ============================================================ */
+.ovs-shell {
+  height: 100vh;
+  height: 100dvh;             /* mobile: ikut tinggi viewport dinamis */
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;           /* halaman tidak scroll, hanya area di dalamnya */
+  background-color: var(--ovs-surface-bg);
+  color: var(--ovs-text-main);
+  font-family: var(--ovs-font-sans);
+}
+
+.ovs-shell__body {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;              /* wajib agar anak flex boleh mengecil */
+  overflow: hidden;
+}
+
+.ovs-shell__main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;             /* halaman non-list tetap bisa scroll */
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--ovs-surface-bg);
+}
+
+/* ============================================================
+   Modal Base Z-Index
+   ============================================================ */
+.ovs-modal__backdrop {
+  z-index: 1050;
+}
+
+.ovs-modal {
+  z-index: 1055;
+}
+
+/* ============================================================
+   Tab Panel (.ovs-tabs)
+   ============================================================ */
+.ovs-tabs__nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ovs-tabs__link {
+  font-family: var(--ovs-font-sans);
+  font-size: 13px;
+  letter-spacing: 0.25px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.ovs-tabs__link--active {
+  border-bottom-width: 3px !important;
+}
+
+.otv-sidebar-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 8px 12px;
+}
+
+.otv-sidebar-group-item {
+  border-left: 2px solid rgba(37, 99, 235, 0.28);
+  margin-left: 10px;
+  padding-left: 4px;
+}

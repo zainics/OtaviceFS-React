@@ -1,0 +1,221 @@
+/* ============================================================
+   OTAVICE FS - Theme Fiori (Horizon-like)
+   File : src/styles/css/theme-fiori.css
+   ============================================================ */
+
+:root {
+  /* Token warna */
+  --otv-bg: #f5f6f7;
+  --otv-card: #ffffff;
+  --otv-text: #1d2d3e;
+  --otv-muted: #556b82;
+  --otv-border: #d9d9d9;
+  --otv-hover: #f0f1f2;
+
+  /* Warna penanda menu aktif. Ganti ke #0064d9 bila ingin biru ala SAP */
+  --otv-nav-active: #1d2d3e;
+
+  /* Bentuk */
+  --otv-radius: 12px;
+  --otv-shadow: 0 1px 2px rgba(34, 53, 72, 0.12);
+
+
+  /* Tinggi header: baris atas 48px + tab 44px */
+  --ovs-navbar-height: 92px;
+  --ovs-surface-bg: var(--otv-bg);
+  --ovs-text-main: var(--otv-text);
+  --ovs-text-muted: var(--otv-muted);
+  --ovs-border-color: var(--otv-border);
+}
+
+html {
+  font-size: 14px;          /* default browser/Bootstrap: 16px */
+}
+
+body {
+  font-size: 0.875rem;      /* = 14px; tekstur isi aplikasi */
+  line-height: 1.45;
+  font-family: "72", "72full", Arial, Helvetica, sans-serif;
+  color: var(--otv-text);
+  background: var(--otv-bg);
+}
+/* ---------- Ikon berwarna (langsung dari Bootstrap Icons) ----------
+   Diletakkan di atas agar tidak ada aturan lain yang menimpanya.
+   Jangan membuat aturan "color" pada ".bi" di tab/sidebar. */
+.otv-ic {
+  font-size: 1.05rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.otv-ic.otv-ic--pink   { color: #d6336c; }
+.otv-ic.otv-ic--green  { color: #1f7a4d; }
+.otv-ic.otv-ic--blue   { color: #0a6ed1; }
+.otv-ic.otv-ic--orange { color: #e9730c; }
+.otv-ic.otv-ic--purple { color: #7e57c2; }
+.otv-ic.otv-ic--teal   { color: #0f828f; }
+.otv-ic.otv-ic--red    { color: #c62828; }
+.otv-ic.otv-ic--slate  { color: #475e75; }
+
+/* ---------- Shell bar ---------- */
+.otv-shellbar {
+  flex-shrink: 0;
+  background: var(--otv-card);
+  border-bottom: 1px solid var(--otv-border);
+  z-index: 1030;
+}
+
+.otv-shellbar__top {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+}
+
+.otv-shellbar__left,
+.otv-shellbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 0;
+}
+.otv-shellbar__right { justify-content: flex-end; }
+
+.otv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--otv-text);
+  text-decoration: none;
+  font-weight: 700;
+}
+.otv-brand__mark {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--otv-text);
+  color: #fff;
+  font-size: 0.8rem;
+}
+.otv-brand__badge {
+  padding: 1px 8px;
+  border: 1px solid var(--otv-border);
+  border-radius: 999px;
+  color: var(--otv-muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+/* Search tengah, bentuk pil */
+.otv-shellbar__search {
+  flex: 0 1 420px;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--otv-bg);
+  border: 1px solid transparent;
+  color: var(--otv-muted);
+}
+.otv-shellbar__search:focus-within {
+  border-color: var(--otv-border);
+  background: #fff;
+}
+.otv-shellbar__search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.8125rem;
+  color: var(--otv-text);
+}
+
+.otv-iconbtn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--otv-muted);
+  cursor: pointer;
+}
+.otv-iconbtn:hover { background: var(--otv-hover); color: var(--otv-text); }
+
+.otv-avatar {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--otv-hover);
+  border: 1px solid var(--otv-border);
+  color: var(--otv-text);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* ---------- Tab modul ---------- */
+.otv-shellbar__tabs {
+  height: 44px;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  padding: 0 12px;
+  overflow-x: auto;
+}
+
+.otv-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--otv-text);
+  text-decoration: none;
+}
+.otv-tab:hover { background: var(--otv-hover); }
+
+/* Hanya teks dan garis penanda yang berubah saat aktif;
+   warna ikon tetap mengikuti .otv-ic--<warna> */
+.otv-tab.is-active {
+  color: var(--otv-nav-active);
+  font-weight: 700;
+}
+.otv-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--otv-nav-active);
+}
+
+/* ---------- Kartu (dipakai Home/Insights) ---------- */
+.otv-card {
+  background: var(--otv-card);
+  border-radius: var(--otv-radius);
+  box-shadow: var(--otv-shadow);
+  padding: 16px;
+}
+.otv-card__title { font-size: 0.875rem; font-weight: 700; color: var(--otv-text); }
+.otv-card__sub   { font-size: 0.75rem; color: var(--otv-muted); }
+.otv-kpi         { font-size: 2.25rem; font-weight: 300; line-height: 1.1; color: var(--otv-text); }
+
+/* ---------- Samakan komponen list dengan tema ---------- */
+.otv-standard-view      { background: var(--otv-bg); }
+.otv-standard-toolbar,
+.otv-standard-workspace,
+.otv-standard-footer    { border: 0; border-radius: var(--otv-radius); box-shadow: var(--otv-shadow); }
+.otv-standard-title     { color: var(--otv-text); }
+.otv-table thead th     { background: #fff; color: var(--otv-muted); font-weight: 600; }
+.otv-table tbody tr:hover > td { background: var(--otv-hover); }
