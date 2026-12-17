@@ -8,8 +8,8 @@
 // ============================================================
 
 import { useEffect, useState } from "react";
-import { fetchPositionOptions } from "../../modules/position/service";
-import type { PositionItem } from "../../modules/position/types";
+import { fetchPositionOptions } from "../../modules/hr/position/service";
+import type { PositionItem } from "../../modules/hr/position/types";
 
 export function usePositionFilterOptions(filterBy: string) {
   const [options, setOptions] = useState<PositionItem[]>([]);

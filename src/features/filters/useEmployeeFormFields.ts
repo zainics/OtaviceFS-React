@@ -1,6 +1,6 @@
 // ============================================================
 // Module  : Employee
-// File    : src/features/hooks/useEmployeeFormFields.ts
+// File    : src/features/filters/useEmployeeFormFields.ts
 //
 // Purpose :
 // Hook penghubung data master Divisi dan Jabatan ke konfigurasi
@@ -14,8 +14,8 @@
 // ============================================================
 
 import { useMemo } from "react";
-import { buildEmployeeFormFields } from "../../modules/employee/config";
-import type { EmployeeFormValues } from "../../modules/employee/types";
+import { buildEmployeeFormFields } from "../../modules/hr/employee/config";
+import type { EmployeeFormValues } from "../../modules/hr/employee/types";
 import type { MasterFieldConfig, SelectOption } from "../../types/master";
 import { useDivisionFilterOptions } from "./useDivisionFilterOptions";
 import { usePositionFilterOptions } from "./usePositionFilterOptions";

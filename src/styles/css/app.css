@@ -126,14 +126,3 @@ body {
   border-bottom-width: 3px !important;
 }
 
-.otv-sidebar-divider {
-  border: 0;
-  border-top: 1px solid #e2e8f0;
-  margin: 8px 12px;
-}
-
-.otv-sidebar-group-item {
-  border-left: 2px solid rgba(37, 99, 235, 0.28);
-  margin-left: 10px;
-  padding-left: 4px;
-}

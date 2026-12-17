@@ -1,6 +1,6 @@
 // ============================================================
 // Module  : Employee
-// File    : src/features/hooks/useEmployeeFilters.ts
+// File    : src/features/filters/useEmployeeFilters.ts
 //
 // Purpose :
 // Hook penghubung data cache Divisi dan Jabatan dengan
@@ -8,9 +8,9 @@
 // ============================================================
 
 import { useEffect, useMemo, useState } from "react";
-import { fetchDivisionOptions } from "../../modules/division/service";
-import type { DivisionItem } from "../../modules/division/types";
-import { buildEmployeeFilters } from "../../modules/employee/config";
+import { fetchDivisionOptions } from "../../modules/hr/division/service";
+import type { DivisionItem } from "../../modules/hr/division/types";
+import { buildEmployeeFilters } from "../../modules/hr/employee/config";
 import type { MasterFilterOption } from "../../types/master";
 import { usePositionFilterOptions } from "./usePositionFilterOptions";
 

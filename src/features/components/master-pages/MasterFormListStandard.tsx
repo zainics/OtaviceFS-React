@@ -62,6 +62,7 @@ interface MasterFormListStandardProps<
   searchPlaceholder?: string;
   columns: MasterColumnConfig<TRow>[];
   formFields: MasterFieldConfig<TForm>[];
+  hideSearch?: boolean;
   /** Hook opsional untuk menyuplai field form dinamis (mis. opsi Divisi & Jabatan) */
   useDynamicFormFields?: () => MasterFieldConfig<TForm>[];
   emptyFormValues: TForm;
@@ -129,6 +130,7 @@ export function MasterFormListStandard<
   moreActionLabel = "More Action",
   deleteActionLabel = "Delete",
   searchPlaceholder = "Cari data...",
+  hideSearch = false,
   columns = [],
   formFields = [],
   useDynamicFormFields,
@@ -351,6 +353,7 @@ export function MasterFormListStandard<
       <Toolbar
         keywordInput={keywordInput}
         searchPlaceholder={searchPlaceholder}
+        hideSearch={hideSearch}
         filters={resolvedFilters}
         filterType={filterType}
         filterVal={filterVal}

@@ -79,6 +79,7 @@ export interface MasterCrudBinding<
   moreActionLabel?: string;
   deleteActionLabel?: string;
   searchPlaceholder?: string;
+  hideSearch?: boolean;
 
   // --- Konfigurasi kolom tabel & field form modal ---
   columns: MasterColumnConfig<TRow>[];

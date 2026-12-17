@@ -6,6 +6,7 @@
 // Helper universal untuk parsing dan pemformatan tanggal,
 // tanggal-waktu, serta jam di frontend React.
 // ============================================================
+import type { SelectOption } from "../types/master";
 
 function pad2(num: number): string {
   return String(num).padStart(2, "0");
@@ -151,4 +152,24 @@ export function toRfc3339Date(input?: unknown): string | null {
   if (!dt) return null;
 
   return dt.toISOString();
+}
+
+
+export function buildMonthFilterOptions(monthsBack = 12): SelectOption[] {
+  const options: SelectOption[] = [];
+  const now = new Date();
+
+  for (let i = 0; i < monthsBack; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const year = d.getFullYear();
+    const monthNum = String(d.getMonth() + 1).padStart(2, "0");
+    const value = `${year}-${monthNum}`;
+    const label = d.toLocaleDateString("id-ID", {
+      month: "long",
+      year: "numeric",
+    });
+    options.push({ value, label });
+  }
+
+  return options;
 }

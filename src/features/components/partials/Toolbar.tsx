@@ -9,15 +9,17 @@
 // ============================================================
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+
 import type {
   MasterFilterOption,
   ToolbarActionItem,
   ViewMode,
 } from "../../../types/master";
-
+import { SearchableFilterSelect } from "./SearchableFilterSelect";
 interface ToolbarProps {
   keywordInput: string;
   searchPlaceholder?: string;
+  hideSearch?: boolean;
   filters?: MasterFilterOption[];
   filterType: string;
   filterVal: string;
@@ -42,6 +44,7 @@ interface ToolbarProps {
 export function Toolbar({
   keywordInput,
   searchPlaceholder = "Cari data...",
+  hideSearch = false,
   filters = [],
   filterType,
   filterVal,
@@ -165,7 +168,7 @@ export function Toolbar({
           </div>
         </div>
 
-        {/* Kanan: View Switcher + Filter By + Cari data... + Search */}
+        {/* Kanan: View Switcher + Filter By + (Opsional) Cari data... & Search */}
         <form
           onSubmit={onSearchSubmit}
           className="d-flex flex-wrap align-items-center gap-2 ovs-toolbar__controls"
@@ -217,43 +220,70 @@ export function Toolbar({
                 ))}
               </select>
 
-              <select
-                className="form-select form-select-sm ovs-toolbar__filter-val"
-                style={{ width: "145px" }}
-                value={filterVal}
-                disabled={!filterType || !activeFilterObj?.values?.length}
-                onChange={(e) => onFilterValChange(e.target.value)}
-              >
-                <option value="">-- Semua --</option>
-                {(activeFilterObj?.values || []).map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
+                            {(() => {
+                const filterValues = activeFilterObj?.values || [];
+                const isDisabled = !filterType || filterValues.length === 0;
+                const useSearchable =
+                  filterType === "employee" || filterValues.length > 12;
+
+                if (useSearchable) {
+                  return (
+                    <SearchableFilterSelect
+                      value={filterVal}
+                      options={filterValues}
+                      placeholder="-- Semua --"
+                      searchPlaceholder="Cari karyawan..."
+                      disabled={isDisabled}
+                      onChange={onFilterValChange}
+                    />
+                  );
+                }
+
+                return (
+                  <select
+                    className="form-select form-select-sm ovs-toolbar__filter-val"
+                    style={{ width: "145px" }}
+                    value={filterVal}
+                    disabled={isDisabled}
+                    onChange={(e) => onFilterValChange(e.target.value)}
+                  >
+                    <option value="">-- Semua --</option>
+                    {filterValues.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                );
+              })()}
+
             </div>
           )}
 
-          <div
-            className="input-group input-group-sm ovs-toolbar__search"
-            style={{ width: "210px" }}
-          >
-            <input
-              type="text"
-              className="form-control"
-              placeholder={searchPlaceholder}
-              value={keywordInput}
-              onChange={(e) => onKeywordInputChange(e.target.value)}
-            />
-          </div>
+          {!hideSearch && (
+            <>
+              <div
+                className="input-group input-group-sm ovs-toolbar__search"
+                style={{ width: "210px" }}
+              >
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder={searchPlaceholder}
+                  value={keywordInput}
+                  onChange={(e) => onKeywordInputChange(e.target.value)}
+                />
+              </div>
 
-          <button
-            type="submit"
-            className="btn btn-primary btn-sm ovs-toolbar__btn-search"
-            disabled={loading}
-          >
-            Search
-          </button>
+              <button
+                type="submit"
+                className="btn btn-primary btn-sm ovs-toolbar__btn-search"
+                disabled={loading}
+              >
+                Search
+              </button>
+            </>
+          )}
         </form>
       </div>
     </div>

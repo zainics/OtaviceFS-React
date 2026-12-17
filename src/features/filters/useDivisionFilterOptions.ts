@@ -8,8 +8,8 @@
 // ============================================================
 
 import { useEffect, useState } from "react";
-import { fetchDivisionOptions } from "../../modules/division/service";
-import type { DivisionItem } from "../../modules/division/types";
+import { fetchDivisionOptions } from "../../modules/hr/division/service";
+import type { DivisionItem } from "../../modules/hr/division/types";
 
 export function useDivisionFilterOptions(filterBy: string) {
   const [options, setOptions] = useState<DivisionItem[]>([]);

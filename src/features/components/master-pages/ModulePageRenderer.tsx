@@ -44,7 +44,7 @@ export function ModulePageRenderer({ moduleDef }: ModulePageRendererProps) {
     return <CustomComponent />;
   }
 
-  // --- 3. Mode Standard CRUD Master: teruskan konfigurasi & hook dinamis ---
+    // --- 3. Mode Standard CRUD Master: teruskan konfigurasi & hook dinamis ---
   if (moduleDef.master) {
     const {
       useDynamicFilters,
@@ -60,9 +60,11 @@ export function ModulePageRenderer({ moduleDef }: ModulePageRendererProps) {
         useDynamicFilters={useDynamicFilters}
         useDynamicFormFields={useDynamicFormFields}
         extraRowActions={extraRowActions}
+        hideSearch={moduleDef.master.hideSearch}
       />
     );
   }
+
 
   // --- 4. Fallback: tampilan kosong bila modul belum memiliki tab, komponen, maupun master ---
   return (
